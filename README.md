@@ -1,83 +1,95 @@
-# SADR
+# SADR: A Source-Anchored Dual-Range Representation for Point-Wise Pulp Segmentation in CBCT
 
-**A Source-Anchored Dual-Range Representation for Point-Wise Pulp Segmentation in CBCT**
+[简体中文](README.zh-CN.md) · [Results](#results) · [Data](results/README.md) · [Code](sadr/) · [Reproduction guide](docs/guide.md)
 
-[简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Research data](results/README.md) · [Training and evaluation](docs/guide.md)
+Sparse sampling can retain a point inside a narrow root canal yet miss the change in intensity across its wall. Of the 125 readings in a local CBCT block, an average of 98 on Pulpy3D and 117 on ToothFairy3 S came from voxels outside the sampled point set.
 
-Sparse sampling can retain a point inside a narrow root canal while missing the intensity change across its wall. SADR uses each point’s original voxel index to read the surrounding CBCT image at two spatial scales, keeping the same 8,192 prediction sites per tooth.
+SADR uses each point’s original voxel index to read both the local block and three wider views of the same anatomy. The prediction sites stay fixed at 8,192 per tooth.
 
-<img src="docs/assets/framework.png" width="100%" alt="Pulpy3D tooth and sampled sites, a native 5 × 5 × 5 block, three wider orthogonal planes and a point branch. PVCNN classifies the resulting 68-channel representation at each site.">
+[![SADR framework. A single voxel index links a sampled point to its native-resolution block and three wider orthogonal planes. PVCNN classifies the point using the resulting 68 channels.](docs/assets/framework.png)](docs/assets/framework.png)
 
-**Figure 2.** The orange rings track one site in a Pulpy3D test tooth. The near-field block (red) preserves local detail. The orthogonal planes (blue) cover a wider region. Both are combined with point attributes and neighbor relations (purple) before classification. Pink dots mark the 153 sites predicted as pulp in this example.
+*Figure 2. The orange rings trace one site in a Pulpy3D tooth from the original scan through both image branches to the prediction. Pink dots mark the 153 sites classified as pulp.*
 
-## Quick start
+## Results
 
-Run the complete forward pass on a synthetic volume. This uses random weights and requires no scans, credentials or CUDA compiler.
+We evaluated all five methods at identical sampled sites. Reference pulp instances defined the regions on Pulpy3D (148 cases, 1,745 teeth across five folds) and reference tooth instances on ToothFairy3 S (10 held-out cases, 199 teeth).
+
+<table>
+  <thead>
+    <tr>
+      <th rowspan="2" align="left">Method</th>
+      <th colspan="3">Pulpy3D</th>
+      <th colspan="3">ToothFairy3 S</th>
+    </tr>
+    <tr>
+      <th>Dice</th><th>Thin AP</th><th>R@15</th>
+      <th>Dice</th><th>Thin AP</th><th>R@5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>PointNet++</td>
+      <td align="right">80.56</td><td align="right">69.06</td><td align="right">60.93</td>
+      <td align="right">70.28</td><td align="right">31.29</td><td align="right">46.56</td>
+    </tr>
+    <tr>
+      <td>DGCNN</td>
+      <td align="right">82.02</td><td align="right">70.94</td><td align="right">64.04</td>
+      <td align="right">76.23</td><td align="right">43.67</td><td align="right">55.53</td>
+    </tr>
+    <tr>
+      <td>PTv3</td>
+      <td align="right">83.99</td><td align="right">75.93</td><td align="right">70.75</td>
+      <td align="right">80.18</td><td align="right">59.30</td><td align="right">66.61</td>
+    </tr>
+    <tr>
+      <td>PVCNN</td>
+      <td align="right">83.95</td><td align="right">75.84</td><td align="right">70.58</td>
+      <td align="right">81.75</td><td align="right">59.14</td><td align="right">69.86</td>
+    </tr>
+    <tr>
+      <td><strong>SADR</strong></td>
+      <td align="right"><strong>86.21</strong></td><td align="right"><strong>79.74</strong></td><td align="right"><strong>77.83</strong></td>
+      <td align="right"><strong>83.35</strong></td><td align="right"><strong>69.12</strong></td><td align="right"><strong>79.15</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+Scores are percentages. Dice measures overlap at sampled sites. Thin AP is average precision for thin-pulp points against background. R@k is mean thin-pulp recall at an average of *k* false positives per tooth.
+
+At these [matched false-positive counts](results/matched_fp.csv), SADR improved thin-pulp recall over PVCNN by 7.25 percentage points on Pulpy3D and 9.29 on ToothFairy3 S.
+
+### Contribution of the two image inputs
+
+In an exploratory comparison, we held the sampled points, their intensities and the near-field encoder architecture fixed. Replacing [inverse distance estimates](sadr/interpolation.py) at [unsampled positions](results/block_coverage.csv) with measured CBCT intensities increased thin-pulp AP by 2.01 percentage points on Pulpy3D and 7.35 on ToothFairy3 S.
+
+![Paired thin-pulp AP differences. Adding a block to the planes improved AP by 2.43 and 5.20 percentage points. Adding planes to a block changed AP by −0.06 and −1.27 points.](docs/assets/effects.svg)
+
+*Bars show paired 95% confidence intervals from 5,000 case-level bootstrap samples.* [Estimates](results/contrasts.csv) · [Plotting script](docs/plot.py)
+
+Adding the local block improved AP even when the wider planes were available. Adding planes to the block yielded no clear AP gain. At validation-selected thresholds, the planes reduced false positives by 0.57 per tooth on Pulpy3D and 1.17 on ToothFairy3 S. Mean thin-pulp recall also fell by 0.16 and 3.95 percentage points, respectively.
+
+## Data and implementation
+
+[Download study data v1.0.0](https://raw.githubusercontent.com/Geniusswz/SADR/data-v1.0.0/releases/SADR-research-data-v1.0.0.zip) · [All model scores](results/scores.csv) · [Table descriptions](results/README.md)
+
+The archive contains 11 aggregate tables and a verification script. Source scans and annotations are available through [Pulpy3D](https://ditto.ing.unimore.it/pulpy3d/) and the [ToothFairy3 challenge](https://toothfairy3.grand-challenge.org/dataset/) under their respective terms. The release excludes individual case assignments, per-point predictions and trained weights.
+
+The [SADR encoder](sadr/model.py) combines [point relations](sadr/relations.py) and [image measurements](sadr/measurements.py) with point attributes. The backbone and CUDA operators are adapted from [PVCNN](https://github.com/mit-han-lab/pvcnn) under its [MIT license](sadr/pvcnn/LICENSE).
+
+<details>
+<summary>Run the synthetic example and verify the tables</summary>
 
 ```bash
 git clone https://github.com/Geniusswz/SADR.git
 cd SADR
 python -m pip install -r requirements.txt
 python -m sadr.demo
+python results/verify.py
 ```
 
-```text
-8,192 sites   →   68 features per site   →   2 logits per site
-```
+The demo uses a synthetic volume and random weights. It checks the forward pass from 8,192 input points to two class scores per point. Use `--variant near` for the local block alone or `--variant idw` for the interpolation control. Run `python -m unittest discover -s tests -v` for the test suite.
 
-Try `python -m sadr.demo --variant near` for the block-only variant or `python -m sadr.demo --variant idw` for its interpolation control. Run the tests with `python -m unittest discover -s tests -v`.
+For experiments with your own crops, see [input preparation](docs/guide.md#1-prepare-single-tooth-crops), [training](docs/guide.md#2-run-a-split) and [evaluation](docs/guide.md#4-evaluate-and-compare).
 
-## How it works
-
-Each point keeps its coordinates, intensity and original voxel index. Three sources of evidence meet at the same location.
-
-| Input | Readout | What it captures |
-|:--|:--|:--|
-| [Point relations](sadr/relations.py) | 8 nearest sampled neighbors | Spatial offsets and intensity differences |
-| [Near field](sadr/interpolation.py) | 5 × 5 × 5 native-resolution block | Local intensity patterns across the canal wall |
-| [Wide field](sadr/measurements.py) | 3 orthogonal 7 × 7 planes, stride 3 | Surrounding anatomy over a wider field of view |
-
-The [encoder](sadr/model.py) sums the 64-channel projections at each point and appends the result to the four original attributes. PVCNN receives 68 channels and outputs one pair of class scores per site.
-
-## Results
-
-[Browse the study data](results/README.md) · [Download the 11 CSV tables and verification script](https://raw.githubusercontent.com/Geniusswz/SADR/data-v1.0.0/releases/SADR-research-data-v1.0.0.zip)
-
-With the sites and near-field encoder held fixed, replacing inverse-distance estimates at unsampled voxels with measured CBCT intensities increased thin-pulp average precision (AP) by **2.01 percentage points on Pulpy3D** and **7.35 on ToothFairy3 S**.
-
-<img src="docs/assets/effects.svg" width="100%" alt="Paired changes in thin-pulp AP on Pulpy3D and ToothFairy3 S. Adding blocks to planes improved AP by 2.43 and 5.20 points. Adding planes to blocks changed AP by −0.06 and −1.27 points, with both intervals spanning zero.">
-
-The plot shows paired 95% intervals from 5,000 case-level bootstrap draws. Adding wide-field planes to SADR-Near reduced false positives per tooth by **0.57** and **1.17**, respectively, at model-specific validation thresholds. Mean thin-pulp recall also fell by 0.16 and 3.95 percentage points.
-
-### Point-based comparisons
-
-| Method | Pulpy3D Dice ↑ | Thin AP ↑ | R@15 ↑ | ToothFairy3 S Dice ↑ | Thin AP ↑ | R@5 ↑ |
-|:--|--:|--:|--:|--:|--:|--:|
-| PointNet++ | 80.56 | 69.06 | 60.93 | 70.28 | 31.29 | 46.56 |
-| DGCNN | 82.02 | 70.94 | 64.04 | 76.23 | 43.67 | 55.53 |
-| PTv3 | 83.99 | 75.93 | 70.75 | 80.18 | 59.30 | 66.61 |
-| PVCNN | 83.95 | 75.84 | 70.58 | 81.75 | 59.14 | 69.86 |
-| **PVCNN + SADR** | **86.21** | **79.74** | **77.83** | **83.35** | **69.12** | **79.15** |
-
-All values are percentages. R@k denotes mean thin-pulp recall at an average of k false positives per tooth. At these matched budgets, SADR improved recall over PVCNN by 7.25 and 9.29 percentage points. The [full results](results/scores.csv) also include voxel-based references and ablations.
-
-> **Evaluation scope** · All models were evaluated at 8,192 fixed sites per tooth. Pulpy3D used reference pulp instances for localization (148 cases, 1,745 teeth across five folds). The ToothFairy3 challenge S subset used reference tooth instances (10 test cases, 199 teeth). Scores describe sampled sites in these regions. Whole-volume segmentation and automatic localization were outside the evaluation.
-
-## Train and compare
-
-The [reproduction guide](docs/guide.md) covers crop preparation, all nine PVCNN configurations, optional CUDA kernels, thresholds and paired analysis. The repository contains the implementation, aggregate results and the framework figure. It excludes source volumes, case assignments, individual prediction files and pretrained weights.
-
-```bash
-python -m sadr.run data/P0.csv runs/P0/sadr --dataset pulpy3d --variant sadr
-```
-
-| Resource | Contents |
-|:--|:--|
-| [Data and protocol](docs/guide.md) | Study splits, crop format and training commands |
-| [Evaluation](sadr/metrics.py) · [Paired AP](sadr/compare.py) | Threshold selection, ranking and resampling |
-| [Scores](results/scores.csv) · [Paired differences](results/contrasts.csv) | Machine-readable estimates and confidence intervals |
-| [Plot source](docs/plot.py) | Regenerate the paired comparison chart |
-
-## Acknowledgments
-
-We thank the [Pulpy3D](https://ditto.ing.unimore.it/pulpy3d/) and [ToothFairy3](https://ditto.ing.unimore.it/toothfairy3/) teams. The point–voxel backbone and its native CUDA operators are adapted from [MIT Han Lab's PVCNN](https://github.com/mit-han-lab/pvcnn) under the [upstream MIT license](sadr/pvcnn/LICENSE).
+</details>
