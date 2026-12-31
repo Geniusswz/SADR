@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="386" viewBox="0 0 1280 386" role="img" aria-labelledby="title desc">
+  <title id="title">SADR · Source-Anchored Dual-Range Representation</title>
+  <desc id="desc">A schematic dotted tooth with an amber pulp canal. A voxel in the canal anchors a small 3D block and three larger orthogonal planes.</desc>
+  <defs>
+    <linearGradient id="ink" x2="1" y2=".35">
+      <stop stop-color="#0a192c"/><stop offset="1" stop-color="#10384a"/>
+    </linearGradient>
+    <pattern id="scan" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-13)">
+      <circle r="1.36" cx="2" cy="2" fill="#9feee1"/>
+    </pattern>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" stroke="#99ddd6" stroke-width=".75" opacity=".18" fill="none"/>
+    </pattern>
+    <linearGradient id="field">
+      <stop stop-color="#64ddce" stop-opacity=".13"/><stop offset="1" stop-color="#64ddce" stop-opacity=".38"/>
+    </linearGradient>
+    <path id="shell" d="M-6 -135 C-39 -135 -51 -160 -87 -144 C-136 -121 -118 -65 -95 -16 C-84 9 -91 37 -89 72 C-87 106 -74 157 -57 159 C-40 159 -43 103 -30 68 Q-16 18 -2 18 Q17 16 29 68 C41 122 42 164 60 159 C86 151 95 71 87 25 C82 -7 104 -29 113 -73 C129 -139 84 -163 47 -148 Q16 -134 -6 -135Z"/>
+    <g id="plane">
+      <rect x="-60" y="-60" width="120" height="120" fill="url(#field)" stroke="#70dbcf" stroke-width="1.6"/>
+      <path d="M-40 -60V60 M-20 -60V60 M0 -60V60 M20 -60V60 M40 -60V60 M-60 -40H60 M-60 -20H60 M-60 0H60 M-60 20H60 M-60 40H60" stroke="#80ded0" opacity=".5" stroke-width="1" fill="none"/>
+    </g>
+    <g id="face">
+      <path d="M-20 -20H20V20H-20Z" fill="#ffc183" stroke="#ffe3c7" stroke-width="1.8"/>
+      <path d="M-12 -20V20 M-4 -20V20 M4 -20V20 M12 -20V20 M-20 -12H20 M-20 -4H20 M-20 4H20 M-20 12H20" fill="none" stroke="#9c593f" stroke-width="1"/>
+    </g>
+  </defs>
+  <rect width="1280" height="386" fill="url(#ink)" rx="16"/>
+  <rect x="640" y="0" width="640" height="386" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <path d="M53 48h42" stroke="#6ee0cd" stroke-width="4"/>
+    <text x="111" y="54" fill="#9ae5da" font-size="17" font-weight="700" letter-spacing="3">DENTAL CBCT</text>
+    <text x="47" y="170" font-weight="700" font-size="121" letter-spacing="-6" fill="#f6fbff">SADR</text>
+    <text x="53" y="231" font-size="28" font-weight="bold" fill="#f8fbfd">Source-Anchored Dual-Range Representation</text>
+    <text x="53" y="270" font-size="27" fill="#b9d2dc">for Point-Wise Pulp Segmentation in CBCT</text>
+    <path d="M53 310H600" stroke="#386073" stroke-width="1"/>
+    <text x="53" y="350" fill="#b9d2dc" font-size="20"><tspan font-weight="700" fill="#ffbc7a">8,192</tspan> fixed prediction sites per tooth</text>
+    <g transform="translate(813 193) rotate(-9)">
+      <use href="#shell" fill="#174357" stroke="#3d8796" stroke-width="1.6"/>
+      <use href="#shell" fill="url(#scan)" opacity=".85"/>
+      <use href="#shell" transform="scale(.89 .93)" fill="none" stroke="#85d5d0" stroke-dasharray="1 4" stroke-width="1.2"/>
+      <path d="M-65 -91 Q-45 -57 -11 -60 Q28 -59 57 -97 Q41 -59 45 -32 Q67 20 61 122 Q47 3 1 -10 Q-45 -3 -59 122 Q-67 58 -50 -18 Q-43 -48 -65 -91Z" fill="#ffb26b" stroke="#ffe0b3" stroke-width="2.5"/>
+      <path d="M-55 -73Q-36 -28 -5 -36Q26 -28 50 -78" fill="none" stroke="#ffe5b6" stroke-width="1.5"/>
+    </g>
+    <path d="M875 201L1005 100H1102 M875 201L1005 291H1102" fill="none" stroke="#a1d7d3" stroke-dasharray="5 5" stroke-width="1.7"/>
+    <circle cx="875" cy="201" r="12" fill="#0a192c" stroke="#ffb26b" stroke-width="3"/>
+    <circle cx="875" cy="201" r="4.5" fill="#fff"/>
+    <g transform="translate(1107 195)">
+      <use href="#plane" transform="matrix(1.22 .46 0 1.14 0 0)"/>
+      <use href="#plane" transform="matrix(-1.22 .46 0 1.14 0 0)"/>
+      <use href="#plane" transform="matrix(1.22 .46 -1.22 .46 0 0)"/>
+      <use href="#face" transform="matrix(1.22 .46 0 1.14 -24.4 9.2)"/>
+      <use href="#face" transform="matrix(-1.22 .46 0 1.14 24.4 9.2)"/>
+      <use href="#face" transform="matrix(1.22 .46 -1.22 .46 0 -22.8)"/>
+    </g>
+    <g text-anchor="middle" font-size="19" font-weight="bold">
+      <text x="1107" y="61" fill="#ffc289">5 × 5 × 5 block</text>
+      <text x="1107" y="347" fill="#91eee0">3 orthogonal planes</text>
+    </g>
+  </g>
+</svg>

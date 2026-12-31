@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="395" viewBox="0 0 1200 395" role="img" aria-labelledby="title">
+<title id="title">Paired differences in thin-pulp AP with case-level 95% bootstrap intervals</title>
+<rect width="1200" height="395" rx="15" fill="#f4f8fa"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#142d41">
+<text x="30" y="43" font-size="24" font-weight="bold">Thin-pulp AP difference</text>
+<text x="1168" y="43" text-anchor="end" font-size="19" font-weight="bold">pp [95% CI]</text>
+<circle cx="435.00" cy="36" r="6.5" fill="#007e78"/>
+<text x="451" y="43" font-size="20">Pulpy3D</text>
+<path d="M600.00 29l7 7 -7 7 -7 -7Z" fill="#be5a18"/>
+<text x="616" y="43" font-size="20">ToothFairy3 S</text>
+<path d="M364 67V331" stroke="#d3dfe5" stroke-width="1.3"/>
+<text x="364" y="360" text-anchor="middle" font-size="18">-4</text>
+<path d="M440 67V331" stroke="#d3dfe5" stroke-width="1.3"/>
+<text x="440" y="360" text-anchor="middle" font-size="18">-2</text>
+<path d="M516 67V331" stroke="#647e8d" stroke-width="1.3"/>
+<text x="516" y="360" text-anchor="middle" font-size="18">0</text>
+<path d="M592 67V331" stroke="#d3dfe5" stroke-width="1.3"/>
+<text x="592" y="360" text-anchor="middle" font-size="18">2</text>
+<path d="M668 67V331" stroke="#d3dfe5" stroke-width="1.3"/>
+<text x="668" y="360" text-anchor="middle" font-size="18">4</text>
+<path d="M744 67V331" stroke="#d3dfe5" stroke-width="1.3"/>
+<text x="744" y="360" text-anchor="middle" font-size="18">6</text>
+<path d="M820 67V331" stroke="#d3dfe5" stroke-width="1.3"/>
+<text x="820" y="360" text-anchor="middle" font-size="18">8</text>
+<path d="M896 67V331" stroke="#d3dfe5" stroke-width="1.3"/>
+<text x="896" y="360" text-anchor="middle" font-size="18">10</text>
+<text x="30" y="116" font-size="20">Measured vs. interpolated block</text>
+<path d="M30 154H1170" stroke="#d3dfe5"/>
+<path d="M579.80 93H607.05 M579.80 87v12 M607.05 87v12" stroke="#007e78" stroke-width="2.7"/>
+<circle cx="592.20" cy="93" r="6.5" fill="#007e78"/>
+<text x="1168" y="100" text-anchor="end" fill="#007e78" font-size="20" font-weight="bold">+2.01 [+1.68, +2.40]</text>
+<path d="M697.10 125H880.96 M697.10 119v12 M880.96 119v12" stroke="#be5a18" stroke-width="2.7"/>
+<path d="M795.25 118l7 7 -7 7 -7 -7Z" fill="#be5a18"/>
+<text x="1168" y="132" text-anchor="end" fill="#be5a18" font-size="20" font-weight="bold">+7.35 [+4.77, +9.60]</text>
+<text x="30" y="206" font-size="20">Add a block to planes</text>
+<path d="M30 244H1170" stroke="#d3dfe5"/>
+<path d="M595.25 183H625.73 M595.25 177v12 M625.73 177v12" stroke="#007e78" stroke-width="2.7"/>
+<circle cx="608.47" cy="183" r="6.5" fill="#007e78"/>
+<text x="1168" y="190" text-anchor="end" fill="#007e78" font-size="20" font-weight="bold">+2.43 [+2.09, +2.89]</text>
+<path d="M649.35 215H767.10 M649.35 209v12 M767.10 209v12" stroke="#be5a18" stroke-width="2.7"/>
+<path d="M713.79 208l7 7 -7 7 -7 -7Z" fill="#be5a18"/>
+<text x="1168" y="222" text-anchor="end" fill="#be5a18" font-size="20" font-weight="bold">+5.20 [+3.51, +6.61]</text>
+<text x="30" y="296" font-size="20">Add planes to a block</text>
+<path d="M503.81 273H523.71 M503.81 267v12 M523.71 267v12" stroke="#007e78" stroke-width="2.7"/>
+<circle cx="513.56" cy="273" r="6.5" fill="#007e78"/>
+<text x="1168" y="280" text-anchor="end" fill="#007e78" font-size="20" font-weight="bold">−0.06 [−0.32, +0.20]</text>
+<path d="M393.56 305H553.73 M393.56 299v12 M553.73 299v12" stroke="#be5a18" stroke-width="2.7"/>
+<path d="M467.68 298l7 7 -7 7 -7 -7Z" fill="#be5a18"/>
+<text x="1168" y="312" text-anchor="end" fill="#be5a18" font-size="20" font-weight="bold">−1.27 [−3.22, +0.99]</text>
+<text x="630" y="385" text-anchor="middle" font-size="17">Percentage points</text></g></svg>
