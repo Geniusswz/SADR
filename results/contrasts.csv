@@ -143,6 +143,22 @@ Pulpy3D,SADR-Near - SADR-Near-IDW,AP,pp,2.005350,1.679047,2.396038
 Pulpy3D,SADR-Near - SADR-Near-IDW,R@10,pp,3.681582,2.959207,4.415604
 Pulpy3D,SADR-Near - SADR-Near-IDW,R@15,pp,3.680452,3.099945,4.306055
 Pulpy3D,SADR-Near - SADR-Near-IDW,R@20,pp,3.577311,3.005553,4.065577
+Pulpy3D,SADR-Near-IDW - Relations,Dice,pp,0.410599,0.283968,0.543192
+Pulpy3D,SADR-Near-IDW - Relations,ThinR,pp,1.488732,1.113500,1.869982
+Pulpy3D,SADR-Near-IDW - Relations,FP,FP/tooth,-0.056160,-0.380113,0.270420
+Pulpy3D,SADR-Near-IDW - Relations,recall,pp,0.640009,0.469277,0.812148
+Pulpy3D,SADR-Near-IDW - Relations,AP,pp,1.065017,0.809603,1.403658
+Pulpy3D,SADR-Near-IDW - Relations,R@10,pp,1.779493,1.180095,2.352318
+Pulpy3D,SADR-Near-IDW - Relations,R@15,pp,1.712233,1.254587,2.290430
+Pulpy3D,SADR-Near-IDW - Relations,R@20,pp,1.795004,1.297129,2.148325
+Pulpy3D,Relations - Attributes,Dice,pp,0.452764,0.340062,0.568478
+Pulpy3D,Relations - Attributes,AP,pp,0.597256,0.383031,0.815486
+Pulpy3D,Relations - Attributes,ThinR,pp,-0.466274,-0.806006,-0.141700
+Pulpy3D,Relations - Attributes,FP,FP/tooth,-1.869914,-2.138892,-1.603604
+Pulpy3D,Relations - Attributes,recall,pp,-0.345996,-0.520558,-0.168680
+Pulpy3D,Relations - Attributes,R@10,pp,0.778633,0.351854,1.344969
+Pulpy3D,Relations - Attributes,R@15,pp,0.887774,0.525259,1.303266
+Pulpy3D,Relations - Attributes,R@20,pp,0.805458,0.450161,1.187363
 ToothFairy3 S,SADR - Handcrafted,Dice,pp,-0.779375,-1.715312,0.126023
 ToothFairy3 S,SADR - Handcrafted,ThinR,pp,-0.225240,-3.705418,2.876027
 ToothFairy3 S,SADR - Handcrafted,FP,FP/tooth,-0.246231,-0.625000,0.054064
@@ -287,3 +303,19 @@ ToothFairy3 S,SADR-Near - SADR-Near-IDW,AP,pp,7.348639,4.765662,9.604123
 ToothFairy3 S,SADR-Near - SADR-Near-IDW,R@5,pp,6.451417,1.310182,10.708019
 ToothFairy3 S,SADR-Near - SADR-Near-IDW,R@10,pp,1.938683,-1.045917,3.904778
 ToothFairy3 S,SADR-Near - SADR-Near-IDW,R@15,pp,-0.152315,-3.249866,1.986785
+ToothFairy3 S,SADR-Near-IDW - Relations,Dice,pp,0.007523,-0.786760,1.275129
+ToothFairy3 S,SADR-Near-IDW - Relations,ThinR,pp,4.990641,2.809562,7.417362
+ToothFairy3 S,SADR-Near-IDW - Relations,FP,FP/tooth,0.849246,0.226891,1.274861
+ToothFairy3 S,SADR-Near-IDW - Relations,recall,pp,1.802023,0.783345,2.958961
+ToothFairy3 S,SADR-Near-IDW - Relations,AP,pp,3.273189,1.257966,5.559621
+ToothFairy3 S,SADR-Near-IDW - Relations,R@5,pp,0.791108,-2.180148,4.707142
+ToothFairy3 S,SADR-Near-IDW - Relations,R@10,pp,2.758388,1.344991,4.264603
+ToothFairy3 S,SADR-Near-IDW - Relations,R@15,pp,2.164595,0.578922,3.711480
+ToothFairy3 S,Relations - Attributes,Dice,pp,0.244711,-1.212748,1.604866
+ToothFairy3 S,Relations - Attributes,AP,pp,-0.415422,-2.678826,1.659603
+ToothFairy3 S,Relations - Attributes,ThinR,pp,1.408970,-1.464859,3.931841
+ToothFairy3 S,Relations - Attributes,FP,FP/tooth,0.336683,-0.028021,0.709543
+ToothFairy3 S,Relations - Attributes,recall,pp,1.048325,-0.598479,2.633557
+ToothFairy3 S,Relations - Attributes,R@5,pp,1.183501,-2.513314,3.552047
+ToothFairy3 S,Relations - Attributes,R@10,pp,2.087297,0.142262,3.688412
+ToothFairy3 S,Relations - Attributes,R@15,pp,1.278529,-0.090145,3.374205

@@ -5,6 +5,7 @@
 <p align="center">
   <a href="README.md">English</a> &nbsp; · &nbsp;
   <a href="docs/guide.md">训练与评价</a> &nbsp; · &nbsp;
+  <a href="results/README.md">研究数据</a> &nbsp; · &nbsp;
   <a href="results/scores.csv">完整指标</a> &nbsp; · &nbsp;
   <a href="results/contrasts.csv">配对比较</a>
 </p>
@@ -37,6 +38,8 @@ python -m sadr.demo
 [编码器](sadr/model.py)将各分支与基础点属性投影逐元素相加，再与原始三维坐标及中心灰度拼接，得到每点 68 维的 PVCNN 输入。
 
 ## 实验发现
+
+[查看数据说明](results/README.md) · [下载 11 张汇总数据表与核验脚本](https://raw.githubusercontent.com/Geniusswz/SADR/data-v1.0.0/releases/SADR-research-data-v1.0.0.zip)
 
 固定近场结构与预测点位，将未采样位置的反距离加权插值替换为 CBCT 实测灰度后，细牙髓点平均精确率（AP）在 Pulpy3D 和 ToothFairy3 S 上分别提高 **2.01 和 7.35 个百分点**。
 

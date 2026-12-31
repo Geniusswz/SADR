@@ -30,4 +30,5 @@ wandb/
 *.ckpt
 *.log
 *.zip
+!releases/SADR-research-data-v1.0.0.zip
 *.tar*

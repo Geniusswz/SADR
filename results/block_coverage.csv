@@ -1,0 +1,3 @@
+dataset,test_teeth,total_readings,sampled_readings,unsampled_readings,unsampled_pct,mean_unsampled_per_block
+Pulpy3D,1745,1786880000,382961967,1403918033,78.5681205789,98.2101507236
+ToothFairy3 S,199,203776000,13527063,190248937,93.3617977583,116.7022471979

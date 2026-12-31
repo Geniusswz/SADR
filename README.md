@@ -6,6 +6,7 @@
   <a href="#quick-start"><b>Quick start</b></a> &nbsp; · &nbsp;
   <a href="#how-it-works">Method</a> &nbsp; · &nbsp;
   <a href="#results">Results</a> &nbsp; · &nbsp;
+  <a href="results/README.md"><b>Research data</b></a> &nbsp; · &nbsp;
   <a href="docs/guide.md">Training guide</a> &nbsp; · &nbsp;
   <a href="README.zh-CN.md">简体中文</a>
 </p>
@@ -42,6 +43,8 @@ Each point keeps its coordinates, intensity and original voxel index. Three sour
 The [encoder](sadr/model.py) sums the 64-channel projections at each point and appends the result to the four original attributes. PVCNN receives 68 channels and outputs one pair of class scores per site.
 
 ## Results
+
+[Browse the study data](results/README.md) · [Download the 11 CSV tables and verification script](https://raw.githubusercontent.com/Geniusswz/SADR/data-v1.0.0/releases/SADR-research-data-v1.0.0.zip)
 
 **What do unsampled voxels contribute?** With the same sites and near-field encoder, using measured intensities in place of inverse-distance interpolation raised thin-pulp average precision (AP) by **2.01 percentage points on Pulpy3D** and **7.35 on ToothFairy3 S**.
 

@@ -1,0 +1,7 @@
+dataset,split,train_cases,train_teeth,validation_cases,validation_teeth,test_cases,test_teeth,dice_teeth,thin_recall_teeth
+Pulpy3D,P0,111,1289,7,109,30,347,347,347
+Pulpy3D,P1,110,1262,8,123,30,360,360,360
+Pulpy3D,P2,111,1283,8,123,29,339,339,339
+Pulpy3D,P3,111,1280,7,106,30,359,359,358
+Pulpy3D,P4,111,1278,8,127,29,340,340,339
+ToothFairy3 S,T0,35,767,5,96,10,199,198,176
