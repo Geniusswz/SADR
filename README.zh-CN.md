@@ -1,20 +1,14 @@
-<p align="center">
-  <img src="docs/assets/cover.svg" width="100%" alt="SADR 源图锚定双范围点表征，近场体块和三张正交切面共用一个原始体素索引。">
-</p>
+# SADR
 
-<p align="center">
-  <a href="README.md">English</a> &nbsp; · &nbsp;
-  <a href="docs/guide.md">训练与评价</a> &nbsp; · &nbsp;
-  <a href="results/README.md">研究数据</a> &nbsp; · &nbsp;
-  <a href="results/scores.csv">完整指标</a> &nbsp; · &nbsp;
-  <a href="results/contrasts.csv">配对比较</a>
-</p>
+**用于 CBCT 逐点牙髓分割的源图锚定双范围表征**
 
-# SADR 用于 CBCT 逐点牙髓分割的源图锚定双范围表征
+[English](README.md) · [快速运行](#快速运行) · [研究数据](results/README.md) · [训练与评价](docs/guide.md) · [完整指标](results/scores.csv) · [配对比较](results/contrasts.csv)
 
-稀疏采样可能保留细根管内的一个点，却遗漏管壁两侧的灰度变化。**如果每颗牙只能预测 8,192 个位置，每个位置还能利用多少影像信息？**
+稀疏采样可能保留细根管内的点，却遗漏管壁两侧的灰度变化。SADR 保留每个点的原始体素索引，在每颗牙的 8,192 个预测位置上，从原始 CBCT 影像中读取近场细节和更大范围的解剖信息。
 
-SADR 保留采样点在原始 CBCT 裁剪体中的体素索引。在预测位置固定的条件下，模型既能利用点间关系，也能读取未采样位置的灰度。
+<img src="docs/assets/framework.png" width="100%" alt="Pulpy3D 单牙示例。近场 5 × 5 × 5 体块、宽场三个正交切面和点分支在同一位置对齐，形成 68 维表征，交由 PVCNN 逐点分类。">
+
+**图 2**　橙圈标出 Pulpy3D 同一颗测试牙上的同一个位置。红色分支保留近场三维体块的原始分辨率，蓝色分支通过三个正交切面扩大观察范围。两者与紫色分支编码的点属性及邻点关系在该位置融合。右侧粉色点表示本例中预测为牙髓的 153 个位置。
 
 ## 快速运行
 
@@ -58,6 +52,6 @@ R@k 表示每牙平均误报数为 k 时的平均细点召回率。Pulpy3D 由�
 
 ## 复现范围
 
-[英文指南](docs/guide.md)提供单牙裁剪格式、九种 PVCNN 配置、训练与区间估计命令。仓库只提供实现、合成示例和汇总统计。真实影像请按 [Pulpy3D](https://ditto.ing.unimore.it/pulpy3d/) 和 [ToothFairy3](https://ditto.ing.unimore.it/toothfairy3/) 的条件分别申请。原始逐例划分、训练权重及逐点预测未公开。
+[英文指南](docs/guide.md)提供单牙裁剪格式、九种 PVCNN 配置、训练与区间估计命令。仓库提供实现、论文框架图、合成示例和汇总统计。原始影像请按 [Pulpy3D](https://ditto.ing.unimore.it/pulpy3d/) 和 [ToothFairy3](https://ditto.ing.unimore.it/toothfairy3/) 的条件分别申请。逐例划分、训练权重及逐点预测文件未公开。
 
 骨干网络及 CUDA 算子基于 [PVCNN](https://github.com/mit-han-lab/pvcnn)，保留其 [MIT 许可](sadr/pvcnn/LICENSE)。

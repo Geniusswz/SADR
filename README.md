@@ -1,17 +1,14 @@
-<p align="center">
-  <img src="docs/assets/cover.svg" width="100%" alt="SADR — A Source-Anchored Dual-Range Representation for Point-Wise Pulp Segmentation in CBCT. Schematic of a voxel shared by a local block and three wider planes.">
-</p>
+# SADR
 
-<p align="center">
-  <a href="#quick-start"><b>Quick start</b></a> &nbsp; · &nbsp;
-  <a href="#how-it-works">Method</a> &nbsp; · &nbsp;
-  <a href="#results">Results</a> &nbsp; · &nbsp;
-  <a href="results/README.md"><b>Research data</b></a> &nbsp; · &nbsp;
-  <a href="docs/guide.md">Training guide</a> &nbsp; · &nbsp;
-  <a href="README.zh-CN.md">简体中文</a>
-</p>
+**A Source-Anchored Dual-Range Representation for Point-Wise Pulp Segmentation in CBCT**
 
-A sparse point cloud can retain a point inside a narrow root canal while missing the intensity change across its wall. **How much of the source image should a point classifier see?** SADR keeps each sampled voxel's index so the model can read nearby CBCT intensities without adding prediction sites.
+[简体中文](README.zh-CN.md) · [Quick start](#quick-start) · [Research data](results/README.md) · [Training and evaluation](docs/guide.md)
+
+Sparse sampling can retain a point inside a narrow root canal while missing the intensity change across its wall. SADR uses each point’s original voxel index to read the surrounding CBCT image at two spatial scales, keeping the same 8,192 prediction sites per tooth.
+
+<img src="docs/assets/framework.png" width="100%" alt="Pulpy3D tooth and sampled sites, a native 5 × 5 × 5 block, three wider orthogonal planes and a point branch. PVCNN classifies the resulting 68-channel representation at each site.">
+
+**Figure 2.** The orange rings track one site in a Pulpy3D test tooth. The near-field block (red) preserves local detail. The orthogonal planes (blue) cover a wider region. Both are combined with point attributes and neighbor relations (purple) before classification. Pink dots mark the 153 sites predicted as pulp in this example.
 
 ## Quick start
 
@@ -46,7 +43,7 @@ The [encoder](sadr/model.py) sums the 64-channel projections at each point and a
 
 [Browse the study data](results/README.md) · [Download the 11 CSV tables and verification script](https://raw.githubusercontent.com/Geniusswz/SADR/data-v1.0.0/releases/SADR-research-data-v1.0.0.zip)
 
-**What do unsampled voxels contribute?** With the same sites and near-field encoder, using measured intensities in place of inverse-distance interpolation raised thin-pulp average precision (AP) by **2.01 percentage points on Pulpy3D** and **7.35 on ToothFairy3 S**.
+With the sites and near-field encoder held fixed, replacing inverse-distance estimates at unsampled voxels with measured CBCT intensities increased thin-pulp average precision (AP) by **2.01 percentage points on Pulpy3D** and **7.35 on ToothFairy3 S**.
 
 <img src="docs/assets/effects.svg" width="100%" alt="Paired changes in thin-pulp AP on Pulpy3D and ToothFairy3 S. Adding blocks to planes improved AP by 2.43 and 5.20 points. Adding planes to blocks changed AP by −0.06 and −1.27 points, with both intervals spanning zero.">
 
@@ -68,7 +65,7 @@ All values are percentages. R@k denotes mean thin-pulp recall at an average of k
 
 ## Train and compare
 
-The [reproduction guide](docs/guide.md) covers crop preparation, all nine PVCNN configurations, optional CUDA kernels, thresholds and paired analysis. The repository contains the SADR implementation and aggregate study results. Scans, private case assignments, individual predictions and pretrained weights are excluded.
+The [reproduction guide](docs/guide.md) covers crop preparation, all nine PVCNN configurations, optional CUDA kernels, thresholds and paired analysis. The repository contains the implementation, aggregate results and the framework figure. It excludes source volumes, case assignments, individual prediction files and pretrained weights.
 
 ```bash
 python -m sadr.run data/P0.csv runs/P0/sadr --dataset pulpy3d --variant sadr
